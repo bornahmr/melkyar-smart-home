@@ -1,0 +1,199 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@layer base {
+  :root {
+    /* Navy Blue Primary Palette */
+    --primary: 217 72% 21%;
+    --primary-foreground: 45 100% 97%;
+    
+    /* Gold Accent */
+    --accent: 43 65% 52%;
+    --accent-foreground: 217 72% 15%;
+    
+    /* Backgrounds */
+    --background: 220 20% 98%;
+    --foreground: 217 72% 15%;
+    
+    /* Cards & Surfaces */
+    --card: 0 0% 100%;
+    --card-foreground: 217 72% 15%;
+    
+    --popover: 0 0% 100%;
+    --popover-foreground: 217 72% 15%;
+    
+    /* Secondary */
+    --secondary: 220 14% 96%;
+    --secondary-foreground: 217 72% 21%;
+    
+    /* Muted */
+    --muted: 220 14% 96%;
+    --muted-foreground: 217 20% 46%;
+    
+    /* Destructive */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    
+    /* Borders & Inputs */
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: 217 72% 21%;
+    
+    --radius: 0.75rem;
+    
+    /* Custom tokens */
+    --gold: 43 65% 52%;
+    --gold-light: 43 65% 62%;
+    --gold-dark: 43 65% 42%;
+    --navy: 217 72% 21%;
+    --navy-light: 217 72% 31%;
+    --navy-dark: 217 72% 11%;
+    
+    /* Gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(217 72% 15%) 0%, hsl(217 72% 25%) 100%);
+    --gradient-gold: linear-gradient(135deg, hsl(43 65% 52%) 0%, hsl(43 75% 62%) 100%);
+    --gradient-card: linear-gradient(180deg, hsl(0 0% 100%) 0%, hsl(220 20% 98%) 100%);
+    
+    /* Shadows */
+    --shadow-sm: 0 1px 2px 0 hsl(217 72% 21% / 0.05);
+    --shadow-md: 0 4px 6px -1px hsl(217 72% 21% / 0.1), 0 2px 4px -2px hsl(217 72% 21% / 0.1);
+    --shadow-lg: 0 10px 15px -3px hsl(217 72% 21% / 0.1), 0 4px 6px -4px hsl(217 72% 21% / 0.1);
+    --shadow-xl: 0 20px 25px -5px hsl(217 72% 21% / 0.1), 0 8px 10px -6px hsl(217 72% 21% / 0.1);
+    --shadow-gold: 0 10px 40px -10px hsl(43 65% 52% / 0.3);
+    
+    /* Sidebar */
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 217 72% 15%;
+    --sidebar-primary: 217 72% 21%;
+    --sidebar-primary-foreground: 45 100% 97%;
+    --sidebar-accent: 220 14% 96%;
+    --sidebar-accent-foreground: 217 72% 21%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217 72% 21%;
+  }
+
+  .dark {
+    --background: 217 72% 8%;
+    --foreground: 220 20% 98%;
+    
+    --card: 217 72% 12%;
+    --card-foreground: 220 20% 98%;
+    
+    --popover: 217 72% 12%;
+    --popover-foreground: 220 20% 98%;
+    
+    --primary: 43 65% 52%;
+    --primary-foreground: 217 72% 15%;
+    
+    --secondary: 217 72% 18%;
+    --secondary-foreground: 220 20% 98%;
+    
+    --muted: 217 72% 18%;
+    --muted-foreground: 220 14% 65%;
+    
+    --accent: 43 65% 52%;
+    --accent-foreground: 217 72% 15%;
+    
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 0 0% 100%;
+    
+    --border: 217 72% 18%;
+    --input: 217 72% 18%;
+    --ring: 43 65% 52%;
+    
+    --sidebar-background: 217 72% 10%;
+    --sidebar-foreground: 220 20% 98%;
+    --sidebar-primary: 43 65% 52%;
+    --sidebar-primary-foreground: 217 72% 15%;
+    --sidebar-accent: 217 72% 15%;
+    --sidebar-accent-foreground: 220 20% 98%;
+    --sidebar-border: 217 72% 18%;
+    --sidebar-ring: 43 65% 52%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  html {
+    direction: rtl;
+  }
+  
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+}
+
+@layer utilities {
+  .text-gradient-gold {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-gold);
+  }
+  
+  .bg-gradient-hero {
+    background: var(--gradient-hero);
+  }
+  
+  .bg-gradient-gold {
+    background: var(--gradient-gold);
+  }
+  
+  .shadow-gold {
+    box-shadow: var(--shadow-gold);
+  }
+  
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+  
+  .animate-pulse-slow {
+    animation: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+  
+  .animate-shimmer {
+    animation: shimmer 2s linear infinite;
+    background-size: 200% 100%;
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-secondary;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-primary/30 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-primary/50;
+}
